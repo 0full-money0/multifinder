@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://0full-money0.github.io/multifinder/sitemap.xml

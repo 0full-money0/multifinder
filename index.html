@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'self'; form-action 'none'">
+<title>MultiFinder : jouer ensemble, simplement</title>
+<meta name="description" content="MultiFinder prépare tes jeux PC pour jouer entre amis : réseau, Steam et invitations. Ouvre un salon, tes amis le voient et le rejoignent.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MultiFinder : jouer ensemble, simplement">
+<meta property="og:description" content="MultiFinder prépare tes jeux PC pour jouer entre amis : réseau, Steam et invitations. Ouvre un salon, tes amis le voient et le rejoignent.">
+<meta property="og:url" content="https://0full-money0.github.io/multifinder/">
+<meta property="og:image" content="https://0full-money0.github.io/multifinder/img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MultiFinder. Jouer ensemble, simplement.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://0full-money0.github.io/multifinder/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/debut.js"></script>
+<script src="js/points.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="accueil">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg class="reserve" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10.5m0 0 4.5-4.5M12 14.5 7.5 10M5 19.5h14"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 12.5V6a1.5 1.5 0 0 1 3 0v5.5m0-6.5V4.5a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V14c0 3.6-2.6 6.5-6.2 6.5-2.4 0-3.9-1.1-5.1-3.1l-1.9-3.2a1.4 1.4 0 0 1 2.3-1.6l1.4 1.9"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5 19.5 4M16 7.5l2.8 2.8M13.2 10.3l2 2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-mf" viewBox="0 0 40 40"><path d="M8 29V11l8.5 10L25 11v18M25 11h7M25 20h5.5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></symbol></svg>
+<canvas id="points" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="barre">
+  <a class="marque" href="./" aria-label="MultiFinder, accueil"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-mf"/></svg></span><span class="mot">MULTIFINDER</span></a>
+  <button id="ouvre-menu" class="ouvre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="#etapes">Comment ça marche</a>
+    <a href="#salons">Salons</a>
+    <a href="guide.html">Guide</a>
+    <a href="nouveautes.html">Nouveautés</a>
+    <a class="b plein" href="https://github.com/0full-money0/multifinder-releases/releases/latest/download/MultiFinder_Setup.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger</a>
+  </nav>
+</header>
+<main id="contenu">
+
+<section class="hero" data-forme="logo" data-x=".71" data-y=".53" data-taille=".37" data-force="1" data-m-x=".5" data-m-y=".26" data-m-taille=".35">
+  <div class="large">
+    <h1><span>Un bouton,</span> <span>et vous jouez</span> <span>ensemble.</span></h1>
+    <p class="chapeau">MultiFinder prépare tes jeux PC pour jouer entre amis&nbsp;: réseau, Steam, invitations. Tu choisis un jeu, il s'occupe des réglages.</p>
+    <div class="actes-hero">
+      <a class="b plein grand" href="https://github.com/0full-money0/multifinder-releases/releases/latest/download/MultiFinder_Setup.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Windows</a>
+      <a class="b fin grand" href="#etapes">Voir comment ça marche</a>
+    </div>
+    <p class="cle"><svg aria-hidden="true"><use href="#i-key"/></svg><span>Sur invitation&nbsp;: la personne qui t'invite te donne ta licence. <a href="guide.html#installer">Comment faire&nbsp;?</a></span></p>
+    <p class="infos"><span data-version>Dernière version</span><span>Windows 10 et 11</span><span>38&nbsp;Mo</span></p>
+    <p class="infos ailleurs"><span>S'installe sur un PC Windows.</span> <button class="lien" type="button" data-copie=""><span>Copier le lien</span></button></p>
+  </div>
+</section>
+
+<section class="vitrine" data-forme="logo" data-x=".71" data-y=".53" data-taille=".37" data-force="0" data-m-y=".26" data-m-taille=".35" aria-label="Aperçu de l'application">
+  <div class="large"><div class="fenetre"><img src="img/mes-jeux.webp" srcset="img/mes-jeux-930.webp 930w, img/mes-jeux.webp 1860w" sizes="(max-width: 1000px) 92vw, 1180px" width="1860" height="1200" alt="MultiFinder, page Mes jeux&nbsp;: cinq pochettes noir et blanc, dont une avec deux salons ouverts." fetchpriority="low" decoding="async"></div></div>
+</section>
+
+<section class="etapes" id="etapes" data-forme="logo" data-x=".71" data-y=".53" data-taille=".37" data-force="0" data-m-y=".26" data-m-taille=".35">
+  <div class="large">
+    <div class="monte"><h2 class="titre">Du dossier à la partie, en quatre étapes.</h2>
+    <p class="chapeau">Avant ça, une seule fois&nbsp;: chacun installe MultiFinder et colle sa licence.</p></div>
+    <div class="etapes-grille monte">
+      <ol class="etapes-liste">
+        <li data-etape="1"><span class="num" aria-hidden="true">1</span><div><h3>Montre le dossier du jeu</h3><p>Choisis le dossier qui contient le jeu, ou un jeu Steam que MultiFinder a déjà trouvé sur ton PC. Il repère le programme, le moteur et le serveur s'il y en a un.</p></div><div class="fenetre petite"><img src="img/verification.webp" srcset="img/verification-930.webp 930w, img/verification.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="L'écran Vérification&nbsp;: le jeu Mirabelle est reconnu, avec la liste de ce que MultiFinder va faire." loading="lazy" decoding="async"></div></li><li data-etape="2"><span class="num" aria-hidden="true">2</span><div><h3>Laisse-le tout préparer</h3><p>Port réseau, Steam, copies de sauvegarde&nbsp;: tout se prépare d'un coup. Si Windows te demande d'autoriser le jeu, accepte pour les réseaux privés.</p></div><div class="fenetre petite"><img src="img/preparation.webp" srcset="img/preparation-930.webp 930w, img/preparation.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="La préparation du jeu en cours, étape par étape." loading="lazy" decoding="async"></div></li><li data-etape="3"><span class="num" aria-hidden="true">3</span><div><h3>Ouvre ton salon</h3><p>Choisis qui peut entrer, puis «&nbsp;Créer le salon&nbsp;». Il porte le nom du jeu&nbsp;: les autres le trouvent tout de suite.</p></div><div class="fenetre petite"><img src="img/heberger.webp" srcset="img/heberger-930.webp 930w, img/heberger.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="La fenêtre Héberger&nbsp;: accès ouvert, par mot de passe ou sur demande." loading="lazy" decoding="async"></div></li><li data-etape="4"><span class="num" aria-hidden="true">4</span><div><h3>Jouez</h3><p>Tes amis cliquent sur «&nbsp;Rejoindre&nbsp;». MultiFinder prépare le jeu chez eux, le lance et leur donne l'adresse à entrer dans son menu multijoueur.</p></div><div class="fenetre petite"><img src="img/mon-salon.webp" srcset="img/mon-salon-930.webp 930w, img/mon-salon.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="Le salon de l'hôte&nbsp;: une demande à accepter, trois joueurs et le choix de l'accès." loading="lazy" decoding="async"></div></li>
+      </ol>
+      <div class="scene"><div class="fenetre"><div class="vue ici" data-vue="1"><img src="img/verification.webp" srcset="img/verification-930.webp 930w, img/verification.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="L'écran Vérification&nbsp;: le jeu Mirabelle est reconnu, avec la liste de ce que MultiFinder va faire." loading="lazy" decoding="async"></div><div class="vue" data-vue="2"><img src="img/preparation.webp" srcset="img/preparation-930.webp 930w, img/preparation.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="La préparation du jeu en cours, étape par étape." loading="lazy" decoding="async"></div><div class="vue" data-vue="3"><img src="img/heberger.webp" srcset="img/heberger-930.webp 930w, img/heberger.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="La fenêtre Héberger&nbsp;: accès ouvert, par mot de passe ou sur demande." loading="lazy" decoding="async"></div><div class="vue" data-vue="4"><img src="img/mon-salon.webp" srcset="img/mon-salon-930.webp 930w, img/mon-salon.webp 1860w" sizes="(max-width: 1000px) 92vw, 760px" width="1860" height="1200" alt="Le salon de l'hôte&nbsp;: une demande à accepter, trois joueurs et le choix de l'accès." loading="lazy" decoding="async"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="salons" id="salons" data-forme="reseau" data-x=".26" data-y=".52" data-taille=".5" data-force=".22" data-m-y=".3" data-m-taille=".48" data-m-force=".16">
+  <div class="large deux">
+    <div class="texte monte">
+      <h2 class="titre">Ton salon, tes règles.</h2>
+      <p class="chapeau">Les parties ouvertes sur ton réseau apparaissent toutes seules, rangées par jeu. Quand tu héberges, c'est toi qui dis qui entre.</p>
+      <p class="chapeau">Tu peux aussi confier des droits à un ami&nbsp;: accepter les joueurs, en faire sortir un, ou inviter.</p>
+      <p class="invite"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Essaie, ce salon répond.</p>
+    </div>
+    <div class="carte monte" id="salon">
+      <div class="carte-tete"><div><h3>Orbite 9</h3><p class="mince">Salon d'essai</p></div><p class="compte"><b id="s-compte">2</b> dans le salon</p></div>
+      <fieldset class="acces"><legend class="hors">Qui peut entrer</legend>
+        <label><input type="radio" name="acces" value="ouvert"><span><svg aria-hidden="true"><use href="#i-globe"/></svg>Ouvert</span></label>
+        <label><input type="radio" name="acces" value="passe"><span><svg aria-hidden="true"><use href="#i-lock"/></svg>Mot de passe</span></label>
+        <label><input type="radio" name="acces" value="demande" checked><span><svg aria-hidden="true"><use href="#i-hand"/></svg>Sur demande</span></label>
+      </fieldset>
+      <p class="mince" id="s-phrase">Chaque joueur attend ton accord.</p>
+      <ul class="lignes attente" id="s-attente" aria-label="Demandes pour entrer" hidden></ul>
+      <ul class="lignes" id="s-joueurs" aria-label="Joueurs dans le salon"></ul>
+      <div class="carte-pied"><button class="b fin" type="button" id="s-appel" disabled><svg aria-hidden="true"><use href="#i-users"/></svg>Faire venir un joueur</button><p id="s-dit" role="status"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="distance" id="distance" data-forme="maisons" data-x=".76" data-y=".54" data-taille=".37" data-force=".75" data-m-x=".5" data-m-y=".3" data-m-taille=".42" data-m-force=".16">
+  <div class="large">
+    <h2 class="titre monte">Où sont tes amis&nbsp;?</h2>
+    <dl class="cas">
+      <div class="monte"><dt>Dans la même maison</dt><dd>Le plus simple. Ton salon s'affiche chez eux et ils cliquent sur «&nbsp;Rejoindre&nbsp;».</dd></div>
+      <div class="monte"><dt>Chez eux, avec Steam</dt><dd>Si vous avez tous le jeu sur Steam, chacun le lance, puis vous vous invitez depuis la liste d'amis Steam. <a href="guide.html#steam">Voir comment</a>.</dd></div>
+      <div class="monte"><dt>Chez eux, sans Steam</dt><dd>Mettez-vous sur le même réseau virtuel (Tailscale, ZeroTier ou Radmin VPN), puis envoie-leur l'invitation du salon. Ils la collent dans MultiFinder.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="retour" id="retour" data-forme="retour" data-x=".74" data-y=".52" data-taille=".52" data-force=".2" data-m-x=".5" data-m-y=".3" data-m-taille=".4" data-m-force=".14">
+  <div class="large deux inverse">
+    <div class="carte monte">
+      <div class="carte-tete"><div><h3>Dossier du jeu</h3><p class="mince" id="f-dit" role="status">Le jeu est prêt pour le multijoueur.</p></div></div>
+      <ul class="fichiers" id="fichiers">
+        <li data-avant="Remplacé, original gardé" data-apres="Original remis"><code>steam_api64.dll</code><span class="etat">Remplacé, original gardé</span></li>
+        <li class="ajout" data-avant="Ajouté" data-apres="Supprimé"><code>steam_appid.txt</code><span class="etat">Ajouté</span></li>
+        <li class="ajout" data-avant="Ajouté" data-apres="Supprimé"><code>steam_settings\</code><span class="etat">Ajouté</span></li>
+        <li data-avant="Pas touché" data-apres="Pas touché"><code>Orbite9.exe</code><span class="etat">Pas touché</span></li>
+      </ul>
+      <button class="b plein" type="button" id="bascule"><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Restaurer les fichiers d'origine</span></button>
+    </div>
+    <div class="monte">
+      <h2 class="titre">Et si tu veux revenir en arrière&nbsp;?</h2>
+      <p class="chapeau">Un clic remet ton jeu comme avant. MultiFinder ne modifie aucun fichier sans en garder une copie.</p>
+      <p class="chapeau">Il s'installe sans droits administrateur, et tu peux le retirer en gardant tes jeux et tes sauvegardes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="biblio" id="bibliotheque" data-forme="retour" data-x=".74" data-y=".52" data-taille=".52" data-force="0" data-m-x=".5" data-m-y=".3" data-m-taille=".4">
+  <div class="large">
+    <div class="biblio-texte monte"><h2 class="titre">Ta Bibliothèque se remplit toute seule.</h2>
+    <p class="chapeau">Ta licence ouvre MultiFinder. Si la personne qui t'invite te donne aussi des apps, elles apparaissent ici avec leur pochette&nbsp;: tu les installes, tu les mets à jour et tu les lances.</p>
+    <p class="chapeau">Une licence marche sur un seul PC, le tien.</p></div>
+    <div class="fenetre monte"><img src="img/bibliotheque.webp" srcset="img/bibliotheque-930.webp 930w, img/bibliotheque.webp 1860w" sizes="(max-width: 1000px) 92vw, 820px" width="1860" height="1200" alt="La page Bibliothèque&nbsp;: cinq apps avec leur pochette, dont une en téléchargement et une à mettre à jour." loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="questions" id="questions" data-forme="reseau" data-x=".2" data-y=".56" data-taille=".46" data-force=".24" data-m-force=".12">
+  <div class="large questions-grille">
+    <h2 class="titre monte">Bon à savoir avant d'installer.</h2>
+    <div class="faq monte">
+      <details><summary>Est-ce que ça marche avec tous mes jeux&nbsp;?</summary><p>Avec ceux qui se jouent à plusieurs&nbsp;: en réseau local, avec un serveur dédié ou par Steam. Un jeu prévu seulement pour jouer seul le reste.</p></details>
+      <details><summary>Windows affiche un avertissement, c'est normal&nbsp;?</summary><p>Oui, Windows prévient pour les programmes qu'il ne connaît pas encore. Vérifie que tu l'as bien téléchargé ici, puis clique sur «&nbsp;Informations complémentaires&nbsp;» et «&nbsp;Exécuter quand même&nbsp;». Tu peux comparer l'empreinte du fichier avec celle affichée sous le bouton de téléchargement.</p></details>
+      <details><summary>Est-ce que je dois créer un compte&nbsp;?</summary><p>Non. Il te faut seulement une licence, donnée par la personne qui t'invite. Les salons vont directement d'un PC à l'autre.</p></details>
+      <details><summary>Comment avoir une licence&nbsp;?</summary><p>Demande à la personne qui t'invite. L'installeur prépare le message à lui envoyer, et tu colles la licence qu'elle te renvoie. Le <a href="guide.html#installer">guide</a> montre chaque étape. Sans licence, MultiFinder ne s'installe pas.</p></details>
+      <details><summary>Comment se font les mises à jour&nbsp;?</summary><p>Toutes seules, au lancement&nbsp;: tout le monde a la même version, et les salons se comprennent. Sans Internet, MultiFinder s'ouvre quand même&nbsp;: connecte-toi de temps en temps, pour qu'il vérifie ta licence. Une fois par semaine suffit toujours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="telecharger" data-forme="fleche" data-x=".5" data-y=".49" data-taille=".15" data-force=".9" data-m-y=".27" data-m-taille=".24">
+  <div data-calme><div class="large">
+    <h2 class="titre">Prêt à jouer&nbsp;?</h2>
+    <a class="b plein grand" href="https://github.com/0full-money0/multifinder-releases/releases/latest/download/MultiFinder_Setup.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Windows</a>
+    <p class="infos"><span>Sur invitation</span><span data-version>Dernière version</span><span>Windows 10 et 11</span><span>38&nbsp;Mo</span></p>
+    <div class="empreinte" id="empreinte" hidden><span>Empreinte SHA-256</span><code></code><button class="lien" type="button" data-copie=""><span>Copier</span></button></div>
+  </div></div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="large">
+    <div class="pied-marque"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-mf"/></svg></span><p><b>MultiFinder</b><br>Jouer ensemble, simplement.</p></div>
+    <nav aria-label="Pied de page"><a href="./">Accueil</a><a href="guide.html">Guide</a><a href="nouveautes.html">Nouveautés</a><a href="https://github.com/0full-money0/multifinder-releases/releases">Toutes les versions</a></nav>
+    <p class="mince">Ce site ne dépose aucun cookie et ne mesure pas les visites. Steam et Spacewar appartiennent à Valve, qui n'a pas de lien avec MultiFinder.</p>
+  </div>
+</footer>
+</body>
+</html>
